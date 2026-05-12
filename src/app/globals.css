@@ -1,0 +1,284 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+@layer components {
+  /* Primary Button - Minimalist 3D Effect */
+  .btn-primary {
+    @apply relative bg-gradient-to-b from-custom-bright to-[#4f77d1] text-white font-medium px-6 py-3 sm:px-8 sm:py-4 rounded-full text-center inline-flex items-center justify-center;
+    @apply shadow-[inset_0_1px_1px_rgba(255,255,255,0.4),0_8px_16px_-4px_rgba(113,150,237,0.5),0_4px_8px_-4px_rgba(113,150,237,0.4)];
+    @apply transition-all duration-300 border border-transparent;
+    @apply hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_12px_24px_-4px_rgba(113,150,237,0.6),0_6px_12px_-4px_rgba(113,150,237,0.5)];
+    @apply hover:-translate-y-1 hover:brightness-105;
+    @apply active:shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_2px_4px_-2px_rgba(113,150,237,0.5)];
+    @apply active:translate-y-[1px];
+  }
+
+  /* Secondary Button - Minimalist 3D Effect */
+  .btn-secondary {
+    @apply relative bg-gradient-to-b from-[#1c325b] to-custom-navy text-white font-medium px-6 py-3 sm:px-8 sm:py-4 rounded-full text-center inline-flex items-center justify-center;
+    @apply shadow-[inset_0_1px_1px_rgba(255,255,255,0.15),0_8px_16px_-4px_rgba(19,35,63,0.5),0_4px_8px_-4px_rgba(19,35,63,0.4)];
+    @apply transition-all duration-300 border border-white/5;
+    @apply hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.25),0_12px_24px_-4px_rgba(19,35,63,0.6),0_6px_12px_-4px_rgba(19,35,63,0.5)];
+    @apply hover:-translate-y-1 hover:brightness-110;
+    @apply active:shadow-[inset_0_1px_1px_rgba(255,255,255,0.1),0_2px_4px_-2px_rgba(19,35,63,0.5)];
+    @apply active:translate-y-[1px];
+  }
+
+  /* Minimalist 3D Card */
+  .card-3d {
+    @apply relative bg-white rounded-3xl;
+    @apply shadow-[0_8px_30px_rgba(0,0,0,0.04),0_1px_3px_rgba(0,0,0,0.02)];
+    @apply border border-gray-100;
+    @apply transition-all duration-500;
+    @apply hover:shadow-[0_20px_40px_rgba(0,0,0,0.08),0_2px_6px_rgba(0,0,0,0.04)];
+    @apply hover:-translate-y-1 hover:border-gray-200;
+  }
+
+  /* 3D Image Container */
+  .image-3d {
+    @apply relative rounded-2xl overflow-hidden;
+    @apply shadow-[0_8px_24px_rgba(19,35,63,0.1),0_2px_8px_rgba(0,0,0,0.05)];
+    @apply transform transition-all duration-700;
+    @apply hover:shadow-[0_16px_40px_rgba(19,35,63,0.15),0_4px_12px_rgba(0,0,0,0.08)];
+    @apply hover:scale-[1.02];
+  }
+
+  /* Refined Glassmorphism */
+  .glass {
+    @apply bg-white/10 backdrop-blur-xl border border-white/10 rounded-full;
+    @apply shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_8px_24px_-4px_rgba(0,0,0,0.2)];
+    @apply transition-all duration-300 hover:bg-white/20;
+  }
+
+  /* 3D Floating Badge */
+  .badge-3d {
+    @apply relative bg-gradient-to-br from-white/90 to-white/70 backdrop-blur-md text-custom-navy font-medium px-6 py-4 rounded-full;
+    @apply shadow-[inset_0_1px_1px_rgba(255,255,255,1),0_8px_20px_-4px_rgba(0,0,0,0.1)];
+    @apply border border-white/50;
+    @apply transform transition-all duration-300;
+    @apply hover:-translate-y-1 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,1),0_12px_24px_-4px_rgba(0,0,0,0.15)];
+  }
+
+  /* 3D Stats Card */
+  .stat-3d {
+    @apply relative bg-gradient-to-br from-custom-navy to-custom-black text-white rounded-2xl p-8;
+    @apply shadow-[0_20px_50px_-10px_rgba(0,0,0,0.5),0_8px_20px_-5px_rgba(0,0,0,0.3),inset_0_1px_1px_rgba(255,255,255,0.05)];
+    @apply transform transition-all duration-300;
+    @apply hover:-translate-y-2 hover:shadow-[0_30px_60px_-10px_rgba(0,0,0,0.6),0_12px_30px_-5px_rgba(0,0,0,0.4),inset_0_1px_1px_rgba(255,255,255,0.07)];
+  }
+
+  /* Typography */
+  .section-title {
+    @apply text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-custom-navy via-custom-blue to-custom-bright mb-6;
+    @apply leading-tight;
+    text-wrap: balance;
+  }
+
+  .section-subtitle {
+    @apply text-base sm:text-lg md:text-xl text-gray-600 max-w-2xl;
+  }
+
+  .price-anchor {
+    @apply text-3xl sm:text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-custom-bright to-custom-blue;
+    @apply drop-shadow-sm;
+  }
+
+  /* Hero Glow */
+  .hero-glow {
+    @apply relative;
+  }
+
+  .hero-glow::after {
+    content: '';
+    @apply absolute -inset-1 bg-gradient-to-r from-custom-bright/20 via-transparent to-custom-bright/20 rounded-3xl blur-xl;
+    @apply opacity-0 transition-opacity duration-500;
+    @apply group-hover:opacity-100;
+    @apply -z-10;
+  }
+
+  /* 3D Navigation */
+  .nav-3d {
+    @apply backdrop-blur-xl bg-white/90 border-b border-custom-light/20;
+    @apply shadow-[0_4px_20px_rgba(19,35,63,0.08)];
+  }
+
+  /* Form Inputs - 3D Style */
+  .input-3d {
+    @apply w-full px-5 py-4 bg-gray-50/80 border-2 border-custom-light/50 rounded-xl;
+    @apply shadow-[inset_0_2px_4px_rgba(0,0,0,0.04)];
+    @apply transition-all duration-200;
+    @apply focus:outline-none focus:border-custom-bright focus:bg-white;
+    @apply focus:shadow-[inset_0_2px_4px_rgba(0,0,0,0.04),0_0_0_4px_rgba(113,150,237,0.2)];
+  }
+
+  /* CTA Section */
+  .cta-3d {
+    @apply relative overflow-hidden;
+    @apply bg-gradient-to-br from-custom-navy via-custom-black to-custom-navy;
+    @apply shadow-[inset_0_0_60px_rgba(113,150,237,0.1)];
+  }
+
+  .cta-3d::before {
+    content: '';
+    @apply absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')];
+    @apply opacity-50;
+  }
+
+  /* Promo Banner */
+  .promo-3d {
+    @apply relative overflow-hidden;
+    @apply bg-gradient-to-r from-custom-bright via-custom-blue to-custom-bright;
+    @apply shadow-[0_4px_20px_rgba(113,150,237,0.3),inset_0_0_40px_rgba(255,255,255,0.1)];
+  }
+
+  .promo-3d::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent;
+    @apply -translate-x-full;
+    @apply animate-[shimmer_3s_infinite];
+  }
+
+  @keyframes shimmer {
+    100% {
+      transform: translateX(200%);
+    }
+  }
+
+  /* 3D Feature Icons */
+  .icon-3d {
+    @apply relative;
+    @apply bg-white rounded-full p-4;
+    @apply shadow-[0_8px_20px_rgba(0,0,0,0.04),inset_0_1px_1px_rgba(255,255,255,1)];
+    @apply border border-gray-100;
+    @apply transition-transform duration-500 hover:scale-110 hover:shadow-[0_12px_30px_rgba(0,0,0,0.06),inset_0_1px_1px_rgba(255,255,255,1)];
+  }
+}
+
+/* ── ANIMACIONES ─────────────────────────────────────────── */
+
+/* Shimmer en botón primario al hover */
+.btn-primary {
+  overflow: hidden;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+  transform: skewX(-20deg);
+  transition: none;
+  pointer-events: none;
+}
+.btn-primary:hover::after {
+  animation: btn-shine 0.55s ease-out forwards;
+}
+@keyframes btn-shine {
+  0%   { left: -100%; }
+  100% { left: 160%; }
+}
+
+/* Botón secundario: brillo al hover */
+.btn-secondary {
+  overflow: hidden;
+}
+.btn-secondary::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+.btn-secondary:hover::after {
+  animation: btn-shine 0.55s ease-out forwards;
+}
+
+/* Flotación suave — badge hero y elementos decorativos */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
+.badge-3d {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Pulso suave en el punto del hero badge */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.6; transform: scale(1.4); }
+}
+
+/* Fade + slide-up de entrada */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: fade-up 0.6s ease-out both;
+}
+.animate-fade-up-delay-1 { animation: fade-up 0.6s 0.1s ease-out both; }
+.animate-fade-up-delay-2 { animation: fade-up 0.6s 0.2s ease-out both; }
+.animate-fade-up-delay-3 { animation: fade-up 0.6s 0.3s ease-out both; }
+
+/* Icono 3D: rotación suave al hover */
+.icon-3d:hover {
+  animation: icon-spin 0.5s ease-out;
+}
+@keyframes icon-spin {
+  0%   { transform: rotate(0deg) scale(1); }
+  40%  { transform: rotate(-12deg) scale(1.15); }
+  100% { transform: rotate(0deg) scale(1.1); }
+}
+
+/* Card 3D: click feedback */
+.card-3d:active {
+  transform: scale(0.98) translateY(0px) !important;
+  transition: transform 0.1s ease !important;
+}
+
+/* section-title: gradiente estático de tres puntos */
+
+/* WhatsApp button: pulso de atención */
+@keyframes whatsapp-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(37,211,102,0.5); }
+  70%  { box-shadow: 0 0 0 14px rgba(37,211,102,0); }
+  100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+}
+.whatsapp-pulse {
+  animation: whatsapp-pulse 2s ease-out infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gradient-to-b from-custom-bright to-custom-blue rounded-full;
+  @apply shadow-[inset_0_0_4px_rgba(255,255,255,0.5)];
+}
+
+/* Smooth animations */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

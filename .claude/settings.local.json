@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Claude_Preview__preview_start",
+      "mcp__Claude_in_Chrome__tabs_context_mcp",
+      "mcp__Claude_in_Chrome__switch_browser",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(Remove-Item -Recurse -Force \"C:\\\\Users\\\\PC\\\\Desktop\\\\nexanet abril\\\\nexanet-web\\\\.next\" -ErrorAction SilentlyContinue)",
+      "Bash(Write-Host \"done\")"
+    ]
+  }
+}
